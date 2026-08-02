@@ -1,0 +1,11 @@
+gradio==5.43.1
+
+ultralytics==8.4.56
+
+opencv-python-headless==4.10.0.84
+
+numpy==2.1.1
+
+paddlepaddle==3.0.0
+
+paddleocr==3.0.3
