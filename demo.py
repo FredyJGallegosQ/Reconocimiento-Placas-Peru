@@ -23,19 +23,25 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 # CARGA DE MODELOS
 # ==========================================================
 
-print("=" * 60)
-print("Cargando modelo YOLO...")
-model = YOLO(str(MODEL_PATH))
+model = None
+ocr = None
 
-print("Cargando PaddleOCR...")
-ocr = PaddleOCR(
-    use_angle_cls=True,
-    lang="es",
-    show_log=False
-)
+def cargar_modelos():
+    global model, ocr
 
-print("Modelos cargados correctamente.")
-print("=" * 60)
+    if model is None:
+        print("Cargando YOLO...")
+        model = YOLO(str(MODEL_PATH))
+
+    if ocr is None:
+        print("Cargando PaddleOCR...")
+        ocr = PaddleOCR(
+            use_angle_cls=True,
+            lang="es",
+            show_log=False
+        )
+
+    print("Modelos cargados.")
 
 # ==========================================================
 # FUNCIONES DE PREPROCESAMIENTO
@@ -546,19 +552,7 @@ def construir_panel(
 
 def procesar_imagen(imagen):
 
-    """
-    Procesa una imagen enviada desde Gradio.
-
-    Parámetros
-    ----------
-    imagen : numpy.ndarray
-        Imagen en formato BGR.
-
-    Retorna
-    -------
-    numpy.ndarray
-        Panel final con los resultados.
-    """
+    cargar_modelos()
 
     if imagen is None:
         return None
